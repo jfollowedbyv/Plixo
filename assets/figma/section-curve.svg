@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="2681" height="1222" viewBox="0 0 2681 1222" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Union" d="M1340.5 0.5C2080.56 0.5 2680.5 76.1639 2680.5 169.5C2680.5 221.729 2492.64 268.423 2197.5 299.423V1221.5H68.5V247.5H151.452C55.016 224.165 0.5 197.636 0.5 169.5C0.5 76.1639 600.438 0.5 1340.5 0.5Z" fill="url(#paint0_radial_0_101)" stroke="url(#paint1_linear_0_101)"/>
+<defs>
+<radialGradient id="paint0_radial_0_101" cx="0" cy="0" r="1" gradientTransform="matrix(17.1671 -906 1755.79 212.642 1115.83 1153.5)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5A514B"/>
+<stop offset="1" stop-color="#1F1D1B"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_101" x1="145.5" y1="86.5" x2="2088.5" y2="244.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6E6E6E"/>
+<stop offset="1" stop-color="#999999"/>
+</linearGradient>
+</defs>
+</svg>

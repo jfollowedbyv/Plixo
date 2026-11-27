@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journal · PLIXO</title>
+  <meta name="description" content="Stories, guides and restoration notes from the PLIXO workshop.">
+  <meta name="theme-color" content="#171717">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="journal">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="backdrop" aria-hidden="true">
+        <div class="backdrop__gradient"></div>
+        <div class="shader-bg" data-shader-bg></div>
+        <div class="backdrop__texture"></div>
+        <img class="backdrop__ellipse" src="assets/figma/hero-ellipse.svg" alt="" width="1040" height="1205">
+      </div>
+      <div class="container page-hero__inner">
+        <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Journal</li></ol>
+        <h1 class="display h1">The <span class="text-lime">Journal</span></h1>
+        <p class="lede">Guides, restoration notes and love letters to the things we grew up with.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <a class="split reveal" data-feature style="margin-bottom:clamp(48px,5vw,96px)"></a>
+        <div class="journal-grid" data-posts></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+  <script type="module">
+    import { ARTICLES } from "./js/data.js";
+    import { initLayout, observeReveals, ICONS } from "./js/ui.js";
+    import { postHTML } from "./js/shared.js";
+
+    initLayout();
+    const [lead] = ARTICLES;
+    const feature = document.querySelector("[data-feature]");
+    feature.href = `article.html?id=${lead.id}`;
+    feature.innerHTML = `
+      <div class="split__img"><img src="${lead.image}" alt="" loading="lazy"></div>
+      <div>
+        <span class="badge">${lead.tag}</span>
+        <h2 class="display h2" style="margin:18px 0 14px">${lead.title}</h2>
+        <p class="lede">${lead.excerpt}</p>
+        <div class="post__meta" style="margin:18px 0 26px"><span>${lead.date}</span><span>${lead.read}</span></div>
+        <span class="link-arrow" style="color:var(--lime)">Read the story ${ICONS.arrow}</span>
+      </div>`;
+    document.querySelector("[data-posts]").innerHTML = ARTICLES.map((a, i) => postHTML(a, i)).join("");
+    observeReveals();
+  </script>
+</body>
+</html>

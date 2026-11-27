@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop all · PLIXO</title>
+  <meta name="description" content="Browse every tested, one-of-a-kind retro piece at PLIXO. Filter by category, era, condition and price.">
+  <meta name="theme-color" content="#171717">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="backdrop" aria-hidden="true">
+        <div class="backdrop__gradient"></div>
+        <div class="shader-bg" data-shader-bg></div>
+        <div class="backdrop__texture"></div>
+        <img class="backdrop__ellipse" src="assets/figma/hero-ellipse.svg" alt="" width="1040" height="1205">
+      </div>
+      <div class="container page-hero__inner">
+        <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Shop</li></ol>
+        <h1 class="display h1" data-title>Shop <span class="text-lime">everything</span></h1>
+        <p class="lede" data-subtitle>Every piece is one of a kind, cleaned, tested and graded. When it's gone, it's gone.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="chips reveal" style="margin-bottom:32px" data-cat-chips aria-label="Categories"></div>
+        <div class="shop-layout">
+          <aside class="filters" id="filters" aria-label="Filters" data-filters>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-weight:500">Filters</strong>
+              <button class="remove" type="button" data-clear>Clear all</button>
+            </div>
+            <fieldset style="border:0;padding:0;margin:0">
+              <legend class="sr-only">Era</legend>
+              <h2>Era</h2>
+              <div class="filter-list" data-era-list></div>
+            </fieldset>
+            <fieldset style="border:0;padding:0;margin:0">
+              <legend class="sr-only">Condition</legend>
+              <h2>Condition</h2>
+              <div class="filter-list" data-cond-list></div>
+            </fieldset>
+            <div>
+              <h2><label for="price">Max price</label></h2>
+              <input class="range" id="price" type="range" min="1000" max="15000" step="500" value="15000" data-price>
+              <div class="range-val"><span>₹1,000</span><span data-price-out>₹15,000</span></div>
+            </div>
+            <label class="check"><input type="checkbox" data-instock> Hide items already in my cart</label>
+            <button class="btn btn--solid btn--block filters-toggle" type="button" data-close-filters>Show results</button>
+          </aside>
+
+          <div>
+            <div class="shop-toolbar">
+              <p class="count" data-count aria-live="polite"></p>
+              <div style="display:flex;gap:10px;align-items:center">
+                <button class="btn btn--ghost filters-toggle" type="button" aria-controls="filters" data-open-filters style="min-height:44px;padding:10px 18px;font-size:14px">Filters</button>
+                <label class="sr-only" for="sort">Sort by</label>
+                <select class="select" id="sort" data-sort>
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                  <option value="year-asc">Oldest first</option>
+                  <option value="year-desc">Newest first</option>
+                </select>
+              </div>
+            </div>
+            <div class="active-filters" data-active></div>
+            <div class="product-grid" data-grid></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+  <script type="module" src="js/pages/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account · PLIXO</title>
+  <meta name="description" content="Sign in to your PLIXO account.">
+  <meta name="theme-color" content="#171717">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="account">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero" style="padding-bottom:clamp(32px,3vw,56px)">
+      <div class="backdrop" aria-hidden="true">
+        <div class="backdrop__gradient"></div>
+        <div class="shader-bg" data-shader-bg></div>
+        <div class="backdrop__texture"></div>
+      </div>
+      <div class="container page-hero__inner">
+        <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Account</li></ol>
+        <h1 class="display h1">Welcome <span class="text-lime">back</span></h1>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container auth">
+        <div class="tabs" role="tablist" aria-label="Account">
+          <button type="button" role="tab" aria-selected="true" aria-controls="signin" data-tab="signin">Sign in</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="signup" data-tab="signup">Create account</button>
+        </div>
+        <form class="form-card" id="signin" data-auth novalidate>
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <div class="field"><label for="si-email">Email</label><input class="input" id="si-email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="si-pass">Password</label><input class="input" id="si-pass" type="password" autocomplete="current-password" required minlength="6"></div>
+            <button class="btn btn--solid btn--block" type="submit">Sign in</button>
+          </div>
+        </form>
+        <form class="form-card" id="signup" data-auth hidden novalidate>
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <div class="field"><label for="su-name">Name</label><input class="input" id="su-name" autocomplete="name" required></div>
+            <div class="field"><label for="su-email">Email</label><input class="input" id="su-email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="su-pass">Password</label><input class="input" id="su-pass" type="password" autocomplete="new-password" required minlength="6"></div>
+            <button class="btn btn--solid btn--block" type="submit">Create account</button>
+          </div>
+        </form>
+        <p class="note" style="text-align:center;margin-top:16px">Demo only: accounts aren't stored. Your cart and wishlist are saved in this browser.</p>
+        <div class="form-card" style="margin-top:24px">
+          <h2 style="margin-bottom:8px">Your wishlist</h2>
+          <div class="product-grid" data-wishlist style="margin-top:16px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+  <script type="module">
+    import { getProduct } from "./js/data.js";
+    import { initLayout, cardHTML, toast } from "./js/ui.js";
+    import { likes } from "./js/store.js";
+
+    initLayout();
+    const tabs = document.querySelectorAll("[data-tab]");
+    tabs.forEach((t) => t.addEventListener("click", () => {
+      tabs.forEach((x) => x.setAttribute("aria-selected", x === t));
+      document.querySelectorAll("[data-auth]").forEach((f) => (f.hidden = f.id !== t.dataset.tab));
+    }));
+    document.querySelectorAll("[data-auth]").forEach((form) => form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const bad = [...form.querySelectorAll("input")].find((i) => !i.checkValidity());
+      form.querySelectorAll("input").forEach((i) => i.classList.toggle("is-invalid", !i.checkValidity()));
+      if (bad) { bad.focus(); toast("Please fill in every field (password: 6+ characters)."); return; }
+      toast("Demo store: sign-in isn't connected yet.");
+    }));
+    const renderWish = () => {
+      const items = likes.ids().map(getProduct).filter(Boolean);
+      document.querySelector("[data-wishlist]").innerHTML = items.length ? items.map(cardHTML).join("") : `<p class="note">Tap the heart on any piece to save it here.</p>`;
+    };
+    renderWish();
+    window.addEventListener("store:change", renderWish);
+  </script>
+</body>
+</html>

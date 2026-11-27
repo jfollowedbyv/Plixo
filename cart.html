@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart · PLIXO</title>
+  <meta name="description" content="Review the retro pieces in your PLIXO cart.">
+  <meta name="theme-color" content="#171717">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero" style="padding-bottom:clamp(32px,3vw,56px)">
+      <div class="backdrop" aria-hidden="true">
+        <div class="backdrop__gradient"></div>
+        <div class="shader-bg" data-shader-bg></div>
+        <div class="backdrop__texture"></div>
+      </div>
+      <div class="container page-hero__inner">
+        <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Cart</li></ol>
+        <h1 class="display h1">Your <span class="text-lime">cart</span></h1>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container" data-cart></div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="recs-title" data-recs-wrap>
+      <div class="container">
+        <div class="section-head reveal"><h2 class="display h3" id="recs-title">Pairs well with</h2></div>
+        <div class="product-grid" data-recs></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+  <script type="module" src="js/pages/cart.js"></script>
+</body>
+</html>

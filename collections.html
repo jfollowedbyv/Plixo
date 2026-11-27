@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collections · PLIXO</title>
+  <meta name="description" content="Shop PLIXO by era — the 70s, 80s, 90s and Y2K — or by curated collection.">
+  <meta name="theme-color" content="#171717">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="collections">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="backdrop" aria-hidden="true">
+        <div class="backdrop__gradient"></div>
+        <div class="shader-bg" data-shader-bg></div>
+        <div class="backdrop__texture"></div>
+        <img class="backdrop__ellipse" src="assets/figma/hero-ellipse.svg" alt="" width="1040" height="1205">
+      </div>
+      <div class="container page-hero__inner">
+        <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Collections</li></ol>
+        <h1 class="display h1">Travel by <span class="text-lime">decade</span></h1>
+        <p class="lede">Pick an era and wander its shelves. Every piece is dated, graded and tested, so you know exactly which year you're bringing home.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="era-grid" data-eras></div>
+      </div>
+    </section>
+
+    <section class="section" data-era-sections></section>
+
+    <section class="section section--tight" aria-labelledby="curated-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Curated</p>
+            <h2 class="display h2" id="curated-title">Shop by <span class="text-lime">category</span></h2>
+          </div>
+        </div>
+        <div class="product-grid" data-cats style="grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+  <script type="module">
+    import { ERAS, PRODUCTS, CATEGORIES } from "./js/data.js";
+    import { initLayout, cardHTML, observeReveals, ICONS } from "./js/ui.js";
+    import { eraTileHTML } from "./js/shared.js";
+
+    initLayout();
+    document.querySelector("[data-eras]").innerHTML = ERAS.map((e, i) => eraTileHTML(e, i)).join("");
+
+    document.querySelector("[data-era-sections]").innerHTML = ERAS.map((e) => {
+      const items = PRODUCTS.filter((p) => p.era === e.id).slice(0, 4);
+      return `
+      <div class="container" style="margin-bottom:clamp(56px,6vw,112px)" id="era-${e.id}">
+        <div class="section-head reveal">
+          <div><p class="eyebrow">${e.label}</p><h2 class="display h2">${e.title}</h2><p class="lede" style="margin-top:12px">${e.blurb}</p></div>
+          <a class="link-arrow" href="shop.html?era=${e.id}">Shop the ${e.label} ${ICONS.arrow}</a>
+        </div>
+        <div class="product-grid">${items.map(cardHTML).join("")}</div>
+      </div>`;
+    }).join("");
+    document.querySelectorAll("[data-era-sections] .card").forEach((c, i) => { c.classList.add("reveal"); c.style.setProperty("--d", `${(i % 4) * 70}ms`); });
+
+    document.querySelector("[data-cats]").innerHTML = CATEGORIES.map((c, i) => {
+      const n = PRODUCTS.filter((p) => p.category === c.id).length;
+      return `<a class="cta-card reveal" style="--d:${i * 60}ms;min-height:200px" href="shop.html?cat=${c.id}">
+        <span class="icon icon--${c.id}" style="width:40px;height:40px"></span>
+        <div><strong>${c.label}</strong><p style="margin-top:8px;font-size:13px;color:var(--muted)">${c.blurb} · ${n} pieces</p></div>
+      </a>`;
+    }).join("");
+    observeReveals();
+  </script>
+</body>
+</html>

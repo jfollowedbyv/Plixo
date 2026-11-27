@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Journal · PLIXO</title>
+  <meta name="description" content="A story from the PLIXO journal.">
+  <meta name="theme-color" content="#171717">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="journal">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <article>
+      <section class="page-hero">
+        <div class="backdrop" aria-hidden="true">
+          <div class="backdrop__gradient"></div>
+          <div class="shader-bg" data-shader-bg></div>
+          <div class="backdrop__texture"></div>
+        </div>
+        <div class="container page-hero__inner" data-head></div>
+      </section>
+      <div class="container">
+        <div class="article-body prose reveal" data-body style="padding:clamp(40px,4vw,80px) 0"></div>
+      </div>
+    </article>
+
+    <section class="section section--tight" aria-labelledby="more-title">
+      <div class="container">
+        <div class="section-head reveal"><h2 class="display h3" id="more-title">Keep reading</h2></div>
+        <div class="journal-grid" data-more></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+  <script type="module">
+    import { ARTICLES } from "./js/data.js";
+    import { initLayout, observeReveals, esc } from "./js/ui.js";
+    import { postHTML } from "./js/shared.js";
+
+    initLayout();
+    const id = new URLSearchParams(location.search).get("id");
+    const a = ARTICLES.find((x) => x.id === id) ?? ARTICLES[0];
+    document.title = `${a.title} · PLIXO Journal`;
+    document.querySelector('meta[name="description"]').content = a.excerpt;
+
+    document.querySelector("[data-head]").innerHTML = `
+      <ol class="crumbs"><li><a href="index.html">Home</a></li><li><a href="journal.html">Journal</a></li><li>${a.tag}</li></ol>
+      <h1 class="display h1" style="max-width:18ch">${esc(a.title)}</h1>
+      <div class="post__meta" style="margin-top:20px;color:rgba(255,255,255,.75)"><span>${a.date}</span><span>${a.read}</span><span>By the PLIXO workshop</span></div>
+      <div class="article-hero-img"><img src="${a.image}" alt="" fetchpriority="high"></div>`;
+
+    document.querySelector("[data-body]").innerHTML = a.body.map((block) => {
+      if (block.startsWith("## ")) return `<h2>${esc(block.slice(3))}</h2>`;
+      if (block.startsWith("> ")) return `<blockquote>${esc(block.slice(2))}</blockquote>`;
+      return `<p>${esc(block)}</p>`;
+    }).join("");
+
+    document.querySelector("[data-more]").innerHTML = ARTICLES.filter((x) => x.id !== a.id).map((x, i) => postHTML(x, i)).join("");
+    observeReveals();
+  </script>
+</body>
+</html>
