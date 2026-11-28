@@ -656,7 +656,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* 404 */
 .lost { min-height: 70vh; display: grid; place-items: center; text-align: center; }
-.lost .display { font-size: clamp(96px, 16vw, 280px); color: var(--lime); line-height: 0.9; }
+.lost p.display { font-size: clamp(96px, 16vw, 280px); color: var(--lime); line-height: 0.9; }
 
 /* Toast */
 .toast-wrap { position: fixed; z-index: 80; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; width: max-content; max-width: calc(100vw - 32px); }

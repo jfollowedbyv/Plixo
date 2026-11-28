@@ -1,0 +1,5 @@
+.env*
+.vercel
+.claude
+shader
+README.md
