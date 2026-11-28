@@ -247,6 +247,40 @@ function bindNewsletter() {
   });
 }
 
+// Equalize is very wide (lowercase ≈ 1.1em per letter), so one long word like
+// "collectibles" can outgrow a phone. Shrink a display heading only when its
+// longest word doesn't fit; short headings keep their full CSS size.
+const FIT_SELECTOR = ".display, .hero__title, .pdp__title, .era-tile__year, .newsletter h2, .cta-card strong, .countdown b";
+const FIT_MIN = 12;
+
+function fitHeading(el) {
+  el.style.fontSize = "";
+  if (!el.clientWidth || el.scrollWidth <= el.clientWidth + 1) return;
+  let size = parseFloat(getComputedStyle(el).fontSize);
+  while (size > FIT_MIN && el.scrollWidth > el.clientWidth + 1) {
+    size -= 1;
+    el.style.fontSize = `${size}px`;
+  }
+}
+
+let fitQueued = false;
+export function fitHeadings() {
+  if (fitQueued) return;
+  fitQueued = true;
+  requestAnimationFrame(() => {
+    fitQueued = false;
+    document.querySelectorAll(FIT_SELECTOR).forEach(fitHeading);
+  });
+}
+
+function bindHeadingFit() {
+  document.fonts?.ready.then(fitHeadings);
+  window.addEventListener("resize", fitHeadings, { passive: true });
+  // Pages render headings after load (shop titles, product page, articles), so refit on DOM changes.
+  new MutationObserver(fitHeadings).observe(document.querySelector("main") ?? document.body, { childList: true, subtree: true, characterData: true });
+  fitHeadings();
+}
+
 // The Figma "Moving blobs" shader needs WebGPU and HTML-in-Canvas, so the
 // bundle (React + ShaderEffect) only downloads where it can actually run.
 function loadShader() {
@@ -273,6 +307,7 @@ export function initLayout() {
   bindDrawer();
   bindHeaderScroll();
   bindNewsletter();
+  bindHeadingFit();
   loadShader();
   window.addEventListener("store:change", () => updateBag());
   window.addEventListener("storage", () => updateBag());
